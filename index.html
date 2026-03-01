@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="greenBox">
+        <div class="top_but">
+            <input type="text" id="num1" class="box">
+            
+            <select id="operation" class="box">
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="*">*</option>
+                <option value="/">/</option>
+            </select>
+            
+            <input type="text" id="num2" class="box">
+        </div>
+        
+        <div class="middle">
+            <button id="calc_but" class="box">подсчитать</button>
+        </div>
+        
+        <div id="result" class="box">
+        </div>
+
+        <div class="error-row" id="errorsRow">
+            <div class="error-text" id="errorsText"></div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

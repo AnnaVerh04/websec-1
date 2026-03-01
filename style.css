@@ -1,0 +1,125 @@
+:root {
+    --calc-bg: rgb(186, 255, 194);
+    --red: rgba(255, 7, 7, 0.9);
+    --dash-border: 1px dashed rgba(255, 7, 7, 0.9);
+    --radius: 10px;
+  }
+  
+  .greenBox {
+    background-color: var(--calc-bg);
+    width: min(547px, 90vw);
+    min-width: 200px;
+    border-radius: var(--radius);
+    margin: 20px;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  
+  .top_but {
+    display: flex;
+    gap: 23px;
+  }
+  
+  .box {
+    font-family: 'Calibri', sans-serif;   
+    background: transparent;
+    border-radius: var(--radius);
+    border: var(--dash-border);
+    box-sizing: border-box;
+    color: red;
+    outline: none;
+    font-size: 18px;    
+  }
+  
+  input.box {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 35px;
+    padding: 10px;
+  }
+  
+  select.box {
+    flex: 0 0 72px;
+    height: 35px;
+    padding: 3px;
+    text-align: left;
+  }
+  
+  .middle {
+    display: flex;
+    justify-content: center;
+    margin: 31px 0;
+  }
+  
+  button.box {
+    min-width: 161px;
+    height: 35px;
+    cursor: pointer;
+  }
+  
+  #result {
+    width: 100%;
+    min-height: 81px;
+    padding: 10px;
+  }
+  
+  input.box.error {
+    border: 2px solid var(--red);
+    background: rgba(255, 0, 0, 0.06);
+  }
+  
+  .error-row {
+    display: none;
+    justify-content: center;
+    margin-top: 8px;
+  }
+  
+  .error-row.show {
+    display: flex;
+  }
+  
+  .error-text {
+    color: red;
+    font-size: 13px;
+    opacity: 0.9;
+    text-align: center;
+  }
+  
+  .history-line {
+    line-height: 1.4;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .history-line.old {
+    opacity: 0.35;
+  }
+  .history-line.new {
+    opacity: 1;
+  }
+  
+  @media (max-width: 700px) {
+    .top_but {
+      flex-direction: column;
+      flex-wrap: wrap;
+      gap: 18px;
+      justify-content: flex-start;
+      align-items: stretch;
+    }
+  
+    input.box {
+      width: 100%;
+    }
+  
+    select.box {
+      width: 90px;
+      align-self: center;
+    }
+  
+    .error-row {
+      justify-content: flex-start;
+    }
+  
+    .error-text {
+      text-align: left;
+    }
+  }
