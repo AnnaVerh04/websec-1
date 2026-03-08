@@ -9,14 +9,6 @@ const errorsText = document.getElementById("errorsText");
 const MAX_LINES = 5;
 let history = [];
 
-function isValidNumberString(s) {
-    return /^-?\d+(?:[.,]\d+)?$/.test(s.trim());
-}
-
-function parseNumber(s) {
-    return Number(s.trim().replace(",", "."));
-}
-
 function showErrors(messages) {
     if (!messages.length) {
         errorsRow.classList.remove("show");
@@ -55,20 +47,14 @@ function calculate() {
 
     const errors = [];
 
-    if (!aRaw.trim()) {
+    if (aRaw === "") {
         setError(num1El);
         errors.push("Первое число не введено.");
-    } else if (!isValidNumberString(aRaw)) {
-        setError(num1El);
-        errors.push("Неверный формат первого числа.");
     }
 
-    if (!bRaw.trim()) {
+    if (bRaw === "") {
         setError(num2El);
         errors.push("Второе число не введено.");
-    } else if (!isValidNumberString(bRaw)) {
-        setError(num2El);
-        errors.push("Неверный формат второго числа.");
     }
 
     if (errors.length) {
@@ -76,18 +62,9 @@ function calculate() {
         return;
     }
 
-    const a = parseNumber(aRaw);
-    const b = parseNumber(bRaw);
+    const a = parseFloat(aRaw);
+    const b = parseFloat(bRaw);
     const op = opEl.value;
-
-    if (!Number.isFinite(a)) {
-        setError(num1El);
-        errors.push("Первое число не является числом.");
-    }
-    if (!Number.isFinite(b)) {
-        setError(num2El);
-        errors.push("Второе число не является числом.");
-    }
 
     if (op === "/" && b === 0) {
         setError(num2El);
@@ -118,8 +95,7 @@ function calculate() {
             res = "?";
     }
 
-    const line = `${aRaw.trim()} ${op} ${bRaw.trim()} = ${res}`;
-
+    const line = `${aRaw} ${op} ${bRaw} = ${res}`;
     history.push(line);
 
     if (history.length > MAX_LINES) {
